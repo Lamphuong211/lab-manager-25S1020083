@@ -30,10 +30,12 @@ def xem_dang_muon():
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     for tb in thiet_bi:
         if tb["ma"] == ma_tb:
+            # Trả về -1 nếu thiết bị chưa được ai mượn
             if tb["nguoi_muon"] is None:
                 return -1
-            tre = max(0, so_ngay_giu - tb["so_ngay"])
-            tien_phat = tre * MUC_PHAT
+            ngay_tre = max(0, so_ngay_giu - tb["so_ngay"])
+            tien_phat = ngay_tre * MUC_PHAT
+            # Giải phóng thiết bị để người khác có thể mượn lại
             tb["nguoi_muon"] = None
             tb["so_ngay"] = 0
             return tien_phat
@@ -41,3 +43,4 @@ def tra_thiet_bi(ma_tb, so_ngay_giu):
 
 if __name__ == "__main__":
     print("Quản lý thiết bị phòng Lab")
+    
