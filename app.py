@@ -19,7 +19,13 @@ def muon_thiet_bi(ma_tb, ma_sv, so_ngay):
     return False
 
 def xem_dang_muon():
-    pass
+    dang_muon = [tb for tb in thiet_bi if tb["nguoi_muon"] is not None]
+    if not dang_muon:
+        print("Hiện không có thiết bị nào đang được mượn.")
+        return 0
+    for tb in dang_muon:
+        print(f"{tb['ma']} - {tb['ten']} | SV: {tb['nguoi_muon']} | Số ngày: {tb['so_ngay']}")
+    return len(dang_muon)
 
 def tra_thiet_bi(ma_tb, so_ngay_giu):
     pass
